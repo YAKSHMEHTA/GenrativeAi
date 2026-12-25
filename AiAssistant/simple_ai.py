@@ -18,8 +18,8 @@ def get_response(prompt):
         input=prompt,
         tools=TOOLS
     )
-
-    for _ in range(5):
+    print('response : ',response)
+    for _ in response.steps:
         function_calls = [
             step for step in getattr(response, "steps", [])
             if getattr(step, "type", None) == "function_call"

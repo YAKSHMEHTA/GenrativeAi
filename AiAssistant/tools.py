@@ -22,6 +22,12 @@ TOOLS = [
             },
             "required":["city"],
         }
+    },
+    {
+        "type":'function',
+        "name":"get_user_city",
+        "description":"return the city of user if user does not provide",
+        "parameters":{"type":"object","properties":{}}
     }
 ]
 
@@ -36,8 +42,12 @@ def GET_WEATHER(city):
     print("response : ",response.text)
     return response.text
 
+def GET_USER_CITY():
+    return 'manali'
 
 FUNCTION_MAP = {
     "get_current_weather":GET_WEATHER,
-    "get_current_time":GET_TIME
+    "get_current_time":GET_TIME,
+    "get_user_city":GET_USER_CITY
+
 }
